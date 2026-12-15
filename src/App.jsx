@@ -6,6 +6,7 @@ import Work from "@/pages/Work.jsx";
 import ProjectCaseStudy from "@/pages/ProjectCaseStudy.jsx";
 import About from "@/pages/About.jsx";
 import Privacy from "@/pages/Privacy.jsx";
+import Terms from "@/pages/Terms.jsx";
 import Contact from "@/pages/Contact.jsx";
 import NotFound from "@/pages/NotFound.jsx";
 
@@ -36,6 +37,7 @@ export const routes = [
       { path: "about", element: <About /> },
       { path: "contact", element: <Contact /> },
       { path: "privacy", element: <Privacy /> },
+      { path: "terms", element: <Terms /> },
       // Prerendered to dist/404.html. Netlify serves that file, with a real
       // 404 status, for any URL that matches no file, so this route exists to
       // give the build something to render rather than to be visited.
