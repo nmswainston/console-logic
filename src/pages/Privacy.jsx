@@ -1,51 +1,12 @@
 import { Head } from "vite-react-ssg";
 import Section from "@/components/Section.jsx";
 import { contact } from "@/data/contact";
+import { Block, InlineLink, List, MailLink, Todo } from "@/components/LegalBits.jsx";
 
 const EFFECTIVE_DATE = "November 24, 2026";
 const TITLE = "Privacy Policy - console.log(ic)";
 const DESCRIPTION =
-  "How ConsoleLogic LLC handles personal information on consolelogic.net and in its mobile apps on Google Play.";
-
-/**
- * Marks text the site owner still has to fill in. Styled so a placeholder is
- * impossible to miss on screen. Search the codebase for "<Todo" before launch.
- */
-function Todo({ children }) {
-  return (
-    <mark className="rounded border border-accent/50 bg-transparent px-1 font-mono text-sm text-accent">
-      [{children}]
-    </mark>
-  );
-}
-
-function Block({ id, title, children }) {
-  return (
-    <section aria-labelledby={id} className="mt-10">
-      <h2 id={id} className="font-display text-2xl leading-snug sm:text-3xl">
-        {title}
-      </h2>
-      <div className="mt-3 space-y-4 text-base leading-relaxed text-muted-foreground">
-        {children}
-      </div>
-    </section>
-  );
-}
-
-function List({ children }) {
-  return <ul className="list-disc space-y-2 pl-6">{children}</ul>;
-}
-
-function MailLink() {
-  return (
-    <a
-      href={`mailto:${contact.email}`}
-      className="focus-ring text-accent underline underline-offset-4 hover:text-foreground"
-    >
-      {contact.email}
-    </a>
-  );
-}
+  "How ConsoleLogic LLC handles personal information on consolelogic.net, in Caret, our website assistant for clients, and in its mobile apps on Google Play.";
 
 export default function Privacy() {
   return (
@@ -71,8 +32,9 @@ export default function Privacy() {
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
             This policy explains what information we collect, why we collect it,
             and what you can do about it. It covers our website,
-            consolelogic.net, and the mobile apps we publish on Google Play.
-            We try to collect as little as we can.
+            consolelogic.net, Caret (the website assistant we give our
+            clients), and the mobile apps we publish on Google Play. We try to
+            collect as little as we can.
           </p>
 
           <Block id="who" title="Who we are">
@@ -188,6 +150,141 @@ export default function Privacy() {
             </List>
           </Block>
 
+          <Block id="caret" title="Caret, our website assistant for clients">
+            <p>
+              This section applies to businesses that use Caret, the service
+              where a client asks for a change to their website in plain
+              English, an AI model drafts it, we check it, and the client
+              approves it before anything goes live. The terms for that
+              service are on our <InlineLink to="/terms">Terms page</InlineLink>
+              . {contact.legalName}, an Arizona limited liability company based
+              in {contact.location}, is responsible for this information.
+            </p>
+
+            <h3 className="font-display text-xl text-foreground">
+              What we collect, and why
+            </h3>
+            <List>
+              <li>
+                Your name and email address, to sign you in and send you
+                notices.
+              </li>
+              <li>
+                Your business details and what we call your business brain
+                (services, hours, tone of voice, things we must never say), so
+                Caret writes the way you would.
+              </li>
+              <li>
+                Your requests, replies, feedback notes and approvals, to do the
+                work and keep a record of what you approved.
+              </li>
+              <li>Photos you send, to use on your site.</li>
+              <li>
+                Your site&apos;s files, to make and publish changes.
+              </li>
+              <li>
+                How many people visit your site, which pages and where they
+                came from, counted with no names and no cookies, to show you
+                how your site is doing.
+              </li>
+              <li>
+                Crash reports from the app (the page and the error text, with
+                keys and email addresses removed), to fix problems. They are
+                removed after 60 days.
+              </li>
+              <li>
+                What each change costs us to make, to run the service. This is
+                never shared with clients or anyone else.
+              </li>
+            </List>
+
+            <h3 className="font-display text-xl text-foreground">
+              Where it is kept and who else handles it
+            </h3>
+            <p>
+              We use a small number of companies, who handle your information
+              only to provide their service to us:
+            </p>
+            <List>
+              <li>
+                <strong className="text-foreground">Supabase</strong>: our
+                database and private photo storage.
+              </li>
+              <li>
+                <strong className="text-foreground">GitHub</strong>: a private
+                repository that holds your site&apos;s files, and our weekly
+                backups.
+              </li>
+              <li>
+                <strong className="text-foreground">Netlify</strong>: hosting
+                for your site and for the Caret app.
+              </li>
+              <li>
+                <strong className="text-foreground">Umami</strong>: anonymous
+                visitor numbers for your site.
+              </li>
+              <li>
+                <strong className="text-foreground">Resend</strong>: email
+                delivery.
+              </li>
+              <li>
+                <strong className="text-foreground">Stripe</strong>: payment
+                for Caret plans, once billing is switched on. We do not see or
+                store your card number.
+              </li>
+              <li>
+                <strong className="text-foreground">Our AI provider</strong>:
+                reads your request and your site&apos;s files to draft the
+                change. <Todo>NICK AND LAWYER: decide whether to name the AI provider here. This repo&apos;s commit hook blocks the provider&apos;s name</Todo>
+              </li>
+            </List>
+            <p>
+              <Todo>
+                LAWYER: confirm each provider&apos;s data terms and where they
+                store data
+              </Todo>
+            </p>
+
+            <h3 className="font-display text-xl text-foreground">
+              What we do not do
+            </h3>
+            <List>
+              <li>We do not sell your information.</li>
+              <li>We do not show it to other clients.</li>
+              <li>
+                We do not put your photos or text on any site but yours.
+              </li>
+            </List>
+
+            <h3 className="font-display text-xl text-foreground">Backups</h3>
+            <p>
+              A weekly copy of our database is kept in a private repository, so
+              your data can be restored if something breaks. The copies are
+              used only for that, and are not looked at or changed for any
+              other purpose. Today they are not removed on a schedule.
+            </p>
+
+            <h3 className="font-display text-xl text-foreground">
+              Your choices
+            </h3>
+            <p>
+              You may ask to see, correct, export or delete your information.
+              Write to <MailLink />. We will answer within 30 days. Deleting
+              it removes it from our live systems. Copies already in our weekly
+              backups stay there as a safety copy.
+            </p>
+
+            <h3 className="font-display text-xl text-foreground">
+              Your site&apos;s visitors
+            </h3>
+            <p>
+              Your site&apos;s visitor numbers are anonymous and counted
+              without cookies. If your site collects information from visitors
+              in another way, for example a contact form, you are responsible
+              for telling them what happens to it.
+            </p>
+          </Block>
+
           <Block id="apps" title="Our mobile apps on Google Play">
             <p>
               This section applies to apps published by {contact.legalName} on
@@ -227,7 +324,8 @@ export default function Privacy() {
           <Block id="third-parties" title="Third parties">
             <p>
               We rely on a small number of companies to run the website. They
-              handle information only to provide their service to us:
+              handle information only to provide their service to us. The
+              companies behind Caret are listed in the Caret section above.
             </p>
             <List>
               <li>

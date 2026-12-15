@@ -97,12 +97,18 @@ export default function Footer({
             &copy; {year} {contact.legalName}. {brandName} is a brand of{" "}
             {contact.legalName}.
           </p>
-          <p>
+          <p className="flex gap-4">
             <Link
               to="/privacy"
               className="focus-ring underline underline-offset-4 hover:text-foreground transition-colors"
             >
               Privacy Policy
+            </Link>
+            <Link
+              to="/terms"
+              className="focus-ring underline underline-offset-4 hover:text-foreground transition-colors"
+            >
+              Caret Terms
             </Link>
           </p>
         </div>
